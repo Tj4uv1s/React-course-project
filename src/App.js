@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import Costs from "./components/Costs/Costs"
+import NewCost from "./components/NewCost/NewCost"
+import { useState } from "react"
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const App = () => {
+	const INITIAL_COSTS = [
+		{ id: "c1", date: new Date(2023, 5, 12), title: "Book", amount: 15.99 },
+		{ id: "c2", date: new Date(2023, 6, 5), title: "Groceries", amount: 45.0 },
+		{ id: "c3", date: new Date(2023, 7, 20), title: "Clothes", amount: 89.5 },
+		{ id: "c4", date: new Date(2023, 9, 21), title: "Watch	", amount: 90.5 },
+	]
+
+	const [costs, setCosts] = useState(INITIAL_COSTS)
+
+	const addCostHandler = cost => {
+		setCosts(prevCosts => {
+			return [cost, ...prevCosts]
+		})
+
+		console.log("after added", costs)
+	}
+
+	return (
+		<div className='app-container'>
+			<h1>React App!</h1>
+			<NewCost onAddCost={addCostHandler} />
+			<Costs costs={costs}></Costs>
+		</div>
+	)
 }
 
-export default App;
+export default App
