@@ -1,7 +1,8 @@
-import CostItem from "./CostItem"
+import "./Costs.css"
 import Card from "../UI/Card"
 import CostsFilter from "./CostsFilter/CostsFilter"
-import "./Costs.css"
+import CostList from "./CostList/CostList"
+import CostDiagram from "./NewCost/CostsDiagram"
 import { useState } from "react"
 
 const Costs = props => {
@@ -19,18 +20,8 @@ const Costs = props => {
 		<div>
 			<Card className='costs'>
 				<CostsFilter onChangeYear={changeYear} currentYear={currentYear} />
-				{filteredCosts.length === 0 ? (
-					<p className='costs__fallback'>Нет затрат за выбранный год.</p>
-				) : (
-					filteredCosts.map(cost => (
-						<CostItem
-							key={cost.id}
-							title={cost.title}
-							amount={cost.amount}
-							date={cost.date}
-						/>
-					))
-				)}
+				<CostDiagram costs={filteredCosts} />
+				<CostList costs={filteredCosts} />
 			</Card>
 		</div>
 	)

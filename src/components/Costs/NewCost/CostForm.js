@@ -53,13 +53,16 @@ const CostForm = props => {
 				<label htmlFor='date'>Date</label>
 				<input
 					type='date'
-					min='2023-01-01'
-					max='2025-12-31'
+					min='2022-01-01'
+					max='2026-12-31'
 					onChange={dateChangeHandler}
 				/>
 			</div>
 			<div className='new-cost__actions'>
 				<button type='submit'>Add Cost</button>
+				<button type='button' onClick={props.onCancel}>
+					Cancel
+				</button>
 			</div>
 		</form>
 	)

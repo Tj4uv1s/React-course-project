@@ -28,6 +28,8 @@
 }
 
 .new-cost__actions {
+	display: flex;
 	width: 100%;
 	text-align: left;
+	gap: 20px;
 }
